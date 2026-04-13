@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Пришествие Марка</title>
+    <style>
+        body {
+            background-color: #000000;
+            color: #ffffff;
+            font-family: sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            text-align: center;
+        }
+
+        .description {
+            font-size: 2rem;
+            margin-bottom: 5px;
+        }
+
+        .target-date {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            color: #cccccc;
+        }
+
+        .countdown {
+            font-size: 3.5rem;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="description">Doom's incoming</div>
+    <div class="target-date">June 8, 2026 09:00:00</div>
+
+    <div class="countdown" id="timer">00:00:00:00</div>
+
+    <script>
+        const targetDate = new Date("June 8, 2026 09:00:00").getTime();
+
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const diff = targetDate - now;
+
+            if (diff <= 0) {
+                document.getElementById("timer").innerText = "00:00:00:00";
+                return;
+            }
+
+            const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const s = Math.floor((diff % (1000 * 60)) / 1000);
+
+            // Format: Days : Hours : Minutes : Seconds
+            const display =
+                d + " Days\n" +
+                h.toString().padStart(2, '0') + " hours " +
+                m.toString().padStart(2, '0') + " minutes " +
+                s.toString().padStart(2, '0') + " seconds";
+
+            document.getElementById("timer").innerText = display;
+        }
+
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+    </script>
+
+</body>
+</html>
